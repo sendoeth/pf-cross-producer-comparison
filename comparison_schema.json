@@ -1,0 +1,389 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/sendoeth/pf-cross-producer-comparison/comparison_schema.json",
+  "title": "Cross-Producer Comparison Report",
+  "description": "Schema for multi-producer comparison reports evaluating N producers across resolution, calibration, forensics, and trust dimensions.",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "meta",
+    "producers",
+    "comparison_matrix",
+    "ranking",
+    "coverage_analysis",
+    "audit_trail",
+    "hash_chain",
+    "limitations"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "meta": { "$ref": "#/$defs/report_meta" },
+    "producers": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/producer_profile" }
+    },
+    "comparison_matrix": { "$ref": "#/$defs/comparison_matrix" },
+    "ranking": { "$ref": "#/$defs/ranking_section" },
+    "coverage_analysis": { "$ref": "#/$defs/coverage_analysis" },
+    "audit_trail": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/audit_entry" }
+    },
+    "hash_chain": { "$ref": "#/$defs/hash_chain" },
+    "limitations": {
+      "type": "array",
+      "minItems": 4,
+      "items": { "$ref": "#/$defs/limitation" }
+    }
+  },
+  "$defs": {
+    "report_meta": {
+      "type": "object",
+      "required": [
+        "report_id", "generated_at", "generator_version", "content_hash",
+        "total_producers", "discovery_registry_used", "comparison_mode",
+        "dimensions_evaluated"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "report_id": { "type": "string", "pattern": "^CPC-[A-F0-9]{12}$" },
+        "generated_at": { "type": "string", "format": "date-time" },
+        "generator_version": { "type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$" },
+        "content_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "total_producers": { "type": "integer", "minimum": 1 },
+        "discovery_registry_used": { "type": "boolean" },
+        "comparison_mode": { "type": "string", "enum": ["FULL", "PARTIAL"] },
+        "dimensions_evaluated": {
+          "type": "array",
+          "items": { "type": "string", "enum": ["resolution", "calibration", "forensics", "trust"] }
+        }
+      }
+    },
+    "producer_profile": {
+      "type": "object",
+      "required": [
+        "producer_id", "display_name", "source", "dimensions",
+        "coverage", "composite_score", "rank", "strengths", "weaknesses"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "producer_id": { "type": "string", "minLength": 1 },
+        "display_name": { "type": "string", "minLength": 1 },
+        "source": { "$ref": "#/$defs/producer_source" },
+        "dimensions": { "$ref": "#/$defs/dimension_scores" },
+        "coverage": { "$ref": "#/$defs/coverage_profile" },
+        "composite_score": { "type": "number", "minimum": 0, "maximum": 1 },
+        "rank": { "type": "integer", "minimum": 1 },
+        "strengths": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/strength_weakness" }
+        },
+        "weaknesses": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/strength_weakness" }
+        }
+      }
+    },
+    "producer_source": {
+      "type": "object",
+      "required": ["manifest_path", "ingested_at", "proof_surface_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "manifest_path": { "type": "string" },
+        "registry_url": { "type": ["string", "null"] },
+        "proof_surface_url": { "type": ["string", "null"] },
+        "proof_surface_hash": { "type": "string" },
+        "ingested_at": { "type": "string", "format": "date-time" }
+      }
+    },
+    "dimension_scores": {
+      "type": "object",
+      "required": ["resolution", "calibration", "forensics", "trust"],
+      "additionalProperties": false,
+      "properties": {
+        "resolution": { "$ref": "#/$defs/resolution_dimension" },
+        "calibration": { "$ref": "#/$defs/calibration_dimension" },
+        "forensics": { "$ref": "#/$defs/forensics_dimension" },
+        "trust": { "$ref": "#/$defs/trust_dimension" }
+      }
+    },
+    "resolution_dimension": {
+      "type": "object",
+      "required": ["available", "score"],
+      "additionalProperties": true,
+      "properties": {
+        "available": { "type": "boolean" },
+        "score": { "type": ["number", "null"] },
+        "total_signals": { "type": "integer" },
+        "resolved_signals": { "type": "integer" },
+        "resolution_rate": { "type": "number" },
+        "accuracy": { "type": "number" },
+        "accuracy_ci": { "type": "object" },
+        "karma": { "type": "number" },
+        "symbol_coverage": { "type": "array", "items": { "type": "string" } },
+        "per_symbol_accuracy": { "type": "object" }
+      }
+    },
+    "calibration_dimension": {
+      "type": "object",
+      "required": ["available", "score"],
+      "additionalProperties": true,
+      "properties": {
+        "available": { "type": "boolean" },
+        "score": { "type": ["number", "null"] },
+        "ece": { "type": "number" },
+        "mce": { "type": "number" },
+        "brier_score": { "type": "number" },
+        "reliability": { "type": "number" },
+        "resolution_metric": { "type": "number" },
+        "verdict": { "type": "string" },
+        "populated_bins": { "type": "integer" }
+      }
+    },
+    "forensics_dimension": {
+      "type": "object",
+      "required": ["available", "score"],
+      "additionalProperties": true,
+      "properties": {
+        "available": { "type": "boolean" },
+        "score": { "type": ["number", "null"] },
+        "fate_change_rate": { "type": "number" },
+        "overall_pass_rate": { "type": "number" },
+        "chi_squared_p_value": { "type": "number" },
+        "failure_modes": { "type": "integer" },
+        "signals_traced": { "type": "integer" }
+      }
+    },
+    "trust_dimension": {
+      "type": "object",
+      "required": ["available", "score"],
+      "additionalProperties": true,
+      "properties": {
+        "available": { "type": "boolean" },
+        "score": { "type": ["number", "null"] },
+        "verdict": { "type": "string" },
+        "grade": { "type": "string" },
+        "risk_factors": { "type": "integer" },
+        "sub_dimensions": { "type": "object" }
+      }
+    },
+    "coverage_profile": {
+      "type": "object",
+      "required": [
+        "has_resolution", "has_calibration", "has_forensics", "has_trust",
+        "dimensions_available", "coverage_pct", "coverage_penalty"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "has_resolution": { "type": "boolean" },
+        "has_calibration": { "type": "boolean" },
+        "has_forensics": { "type": "boolean" },
+        "has_trust": { "type": "boolean" },
+        "dimensions_available": { "type": "integer", "minimum": 0, "maximum": 4 },
+        "coverage_pct": { "type": "number", "minimum": 0, "maximum": 100 },
+        "coverage_penalty": { "type": "number", "minimum": 0, "maximum": 1 }
+      }
+    },
+    "strength_weakness": {
+      "type": "object",
+      "required": ["dimension", "metric", "value", "interpretation"],
+      "additionalProperties": false,
+      "properties": {
+        "dimension": { "type": "string" },
+        "metric": { "type": "string" },
+        "value": {},
+        "interpretation": { "type": "string" },
+        "relative_rank": { "type": "string", "enum": ["BEST", "WORST", "TIED", "ONLY"] }
+      }
+    },
+    "comparison_matrix": {
+      "type": "object",
+      "required": ["dimensions", "producers", "cells"],
+      "additionalProperties": false,
+      "properties": {
+        "dimensions": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "producers": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "cells": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/$defs/matrix_cell"
+            }
+          }
+        }
+      }
+    },
+    "matrix_cell": {
+      "type": "object",
+      "required": ["score", "grade", "rank_in_dimension"],
+      "additionalProperties": true,
+      "properties": {
+        "score": { "type": ["number", "null"] },
+        "grade": { "type": "string", "enum": ["A", "B", "C", "D", "F", "N/A"] },
+        "rank_in_dimension": { "type": ["integer", "null"] },
+        "detail": { "type": "string" }
+      }
+    },
+    "ranking_section": {
+      "type": "object",
+      "required": [
+        "method", "weights", "tie_break_rules", "rankings",
+        "rank_stability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string" },
+        "weights": {
+          "type": "object",
+          "required": ["resolution", "calibration", "forensics", "trust"],
+          "additionalProperties": false,
+          "properties": {
+            "resolution": { "type": "number" },
+            "calibration": { "type": "number" },
+            "forensics": { "type": "number" },
+            "trust": { "type": "number" }
+          }
+        },
+        "tie_break_rules": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/tie_break_rule" }
+        },
+        "rankings": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/ranking_entry" }
+        },
+        "rank_stability": { "$ref": "#/$defs/rank_stability" }
+      }
+    },
+    "tie_break_rule": {
+      "type": "object",
+      "required": ["priority", "rule", "description"],
+      "additionalProperties": false,
+      "properties": {
+        "priority": { "type": "integer", "minimum": 1 },
+        "rule": { "type": "string" },
+        "description": { "type": "string" }
+      }
+    },
+    "ranking_entry": {
+      "type": "object",
+      "required": [
+        "rank", "producer_id", "composite_score", "dimension_scores",
+        "coverage_penalty_applied", "tie_broken_by"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "rank": { "type": "integer", "minimum": 1 },
+        "producer_id": { "type": "string" },
+        "composite_score": { "type": "number" },
+        "dimension_scores": { "type": "object" },
+        "coverage_penalty_applied": { "type": "number" },
+        "tie_broken_by": { "type": ["string", "null"] }
+      }
+    },
+    "rank_stability": {
+      "type": "object",
+      "required": ["method", "perturbations", "stable"],
+      "additionalProperties": false,
+      "properties": {
+        "method": { "type": "string" },
+        "perturbations": { "type": "integer" },
+        "stable": { "type": "boolean" },
+        "swap_count": { "type": "integer" },
+        "detail": { "type": "string" }
+      }
+    },
+    "coverage_analysis": {
+      "type": "object",
+      "required": [
+        "symbol_union", "symbol_intersection", "coverage_gaps",
+        "dimension_availability"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "symbol_union": { "type": "array", "items": { "type": "string" } },
+        "symbol_intersection": { "type": "array", "items": { "type": "string" } },
+        "coverage_gaps": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/coverage_gap" }
+        },
+        "dimension_availability": { "type": "object" }
+      }
+    },
+    "coverage_gap": {
+      "type": "object",
+      "required": ["producer_id", "gap_type", "detail"],
+      "additionalProperties": false,
+      "properties": {
+        "producer_id": { "type": "string" },
+        "gap_type": { "type": "string", "enum": ["MISSING_DIMENSION", "MISSING_SYMBOL", "LOW_VOLUME", "STALE_DATA"] },
+        "detail": { "type": "string" },
+        "severity": { "type": "string", "enum": ["HIGH", "MEDIUM", "LOW"] }
+      }
+    },
+    "audit_entry": {
+      "type": "object",
+      "required": ["step", "producer_id", "action", "source_hash", "timestamp"],
+      "additionalProperties": false,
+      "properties": {
+        "step": { "type": "integer", "minimum": 1 },
+        "producer_id": { "type": "string" },
+        "action": { "type": "string" },
+        "source_hash": { "type": "string" },
+        "source_url": { "type": ["string", "null"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "detail": { "type": "string" }
+      }
+    },
+    "hash_chain": {
+      "type": "object",
+      "required": [
+        "algorithm", "report_hash", "previous_report_hash",
+        "chain_length", "producer_hashes"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "algorithm": { "type": "string", "const": "SHA-256" },
+        "report_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "previous_report_hash": { "type": ["string", "null"] },
+        "chain_length": { "type": "integer", "minimum": 1 },
+        "producer_hashes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["producer_id", "manifest_hash"],
+            "additionalProperties": false,
+            "properties": {
+              "producer_id": { "type": "string" },
+              "manifest_hash": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+            }
+          }
+        }
+      }
+    },
+    "limitation": {
+      "type": "object",
+      "required": ["id", "description", "bias_direction", "bias_magnitude"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^L\\d{2}$" },
+        "description": { "type": "string", "minLength": 10 },
+        "bias_direction": { "type": "string", "enum": ["FAVORS_HIGH_VOLUME", "FAVORS_LOW_VOLUME", "FAVORS_COVERAGE", "INDETERMINATE"] },
+        "bias_magnitude": { "type": "string", "enum": ["LOW", "MODERATE", "HIGH"] }
+      }
+    }
+  }
+}

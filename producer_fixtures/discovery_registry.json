@@ -1,0 +1,35 @@
+{
+  "registry_version": "1.0.0",
+  "registry_id": "REG-FIXTURE-001",
+  "last_updated": "2026-04-27T22:00:00Z",
+  "producers": [
+    {
+      "producer_id": "sendoeth",
+      "display_name": "sendoeth (regime signals)",
+      "status": "ACTIVE",
+      "liveness_grade": "A",
+      "last_heartbeat": "2026-04-27T21:45:00Z",
+      "manifest_path": "sendoeth/producer_manifest.json",
+      "proof_surface_url": "https://github.com/sendoeth/post-fiat-signals/blob/main/proof_surface.json",
+      "registry_url": "https://github.com/sendoeth/pf-discovery-protocol",
+      "symbols": ["BTC", "ETH", "SOL", "LINK"],
+      "signal_count": 2492,
+      "days_active": 39
+    },
+    {
+      "producer_id": "alpha_signals",
+      "display_name": "alpha_signals (BTC/ETH focused)",
+      "status": "ACTIVE",
+      "liveness_grade": "B",
+      "last_heartbeat": "2026-04-27T20:30:00Z",
+      "manifest_path": "alpha_signals/producer_manifest.json",
+      "proof_surface_url": null,
+      "registry_url": null,
+      "symbols": ["BTC", "ETH"],
+      "signal_count": 840,
+      "days_active": 26
+    }
+  ],
+  "total_producers": 2,
+  "total_active": 2
+}

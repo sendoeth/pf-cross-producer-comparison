@@ -1,0 +1,414 @@
+{
+  "audit_trail": [
+    {
+      "action": "INGEST_MANIFEST",
+      "producer_id": "sendoeth",
+      "source_hash": "7354bfec5785f10c3edd06c74e1166eb5bf049b5d7c4aa092065c253d8d56f68",
+      "step": 1,
+      "timestamp": "2026-04-28T14:43:34Z"
+    },
+    {
+      "action": "INGEST_MANIFEST",
+      "producer_id": "alpha_signals",
+      "source_hash": "022043cfa01d9ed90d036d6d9c2beed3602efd216feef7cc3017b947e33a4f8b",
+      "step": 2,
+      "timestamp": "2026-04-28T14:43:34Z"
+    },
+    {
+      "action": "COMPUTE_DIMENSIONS",
+      "producer_id": "sendoeth",
+      "source_hash": "7354bfec5785f10c3edd06c74e1166eb5bf049b5d7c4aa092065c253d8d56f68",
+      "step": 3,
+      "timestamp": "2026-04-28T14:43:34Z"
+    },
+    {
+      "action": "COMPUTE_DIMENSIONS",
+      "producer_id": "alpha_signals",
+      "source_hash": "022043cfa01d9ed90d036d6d9c2beed3602efd216feef7cc3017b947e33a4f8b",
+      "step": 4,
+      "timestamp": "2026-04-28T14:43:34Z"
+    }
+  ],
+  "comparison_matrix": {
+    "cells": {
+      "calibration": {
+        "alpha_signals": {
+          "detail": "Good calibration",
+          "grade": "B",
+          "rank_in_dimension": 2,
+          "score": 0.7
+        },
+        "sendoeth": {
+          "detail": "Excellent ECE",
+          "grade": "B",
+          "rank_in_dimension": 1,
+          "score": 0.85
+        }
+      },
+      "forensics": {
+        "alpha_signals": {
+          "detail": "Lower fate changes",
+          "grade": "B",
+          "rank_in_dimension": 1,
+          "score": 0.73
+        },
+        "sendoeth": {
+          "detail": "High fate change rate",
+          "grade": "D",
+          "rank_in_dimension": 2,
+          "score": 0.49
+        }
+      },
+      "resolution": {
+        "alpha_signals": {
+          "detail": "Higher accuracy, fewer symbols",
+          "grade": "B",
+          "rank_in_dimension": 1,
+          "score": 0.72
+        },
+        "sendoeth": {
+          "detail": "High volume, moderate accuracy",
+          "grade": "C",
+          "rank_in_dimension": 2,
+          "score": 0.65
+        }
+      },
+      "trust": {
+        "alpha_signals": {
+          "detail": "ADOPT_WITH_CAVEATS, higher trust",
+          "grade": "B",
+          "rank_in_dimension": 1,
+          "score": 0.71
+        },
+        "sendoeth": {
+          "detail": "ADOPT_WITH_CAVEATS",
+          "grade": "C",
+          "rank_in_dimension": 2,
+          "score": 0.62
+        }
+      }
+    },
+    "dimensions": [
+      "resolution",
+      "calibration",
+      "forensics",
+      "trust"
+    ],
+    "producers": [
+      "sendoeth",
+      "alpha_signals"
+    ]
+  },
+  "coverage_analysis": {
+    "coverage_gaps": [
+      {
+        "detail": "Missing SOL coverage",
+        "gap_type": "MISSING_SYMBOL",
+        "producer_id": "alpha_signals",
+        "severity": "MEDIUM"
+      },
+      {
+        "detail": "Missing LINK coverage",
+        "gap_type": "MISSING_SYMBOL",
+        "producer_id": "alpha_signals",
+        "severity": "MEDIUM"
+      }
+    ],
+    "dimension_availability": {
+      "alpha_signals": [
+        "resolution",
+        "calibration",
+        "forensics",
+        "trust"
+      ],
+      "sendoeth": [
+        "resolution",
+        "calibration",
+        "forensics",
+        "trust"
+      ]
+    },
+    "symbol_intersection": [
+      "BTC",
+      "ETH"
+    ],
+    "symbol_union": [
+      "BTC",
+      "ETH",
+      "SOL",
+      "LINK"
+    ]
+  },
+  "hash_chain": {
+    "algorithm": "SHA-256",
+    "chain_length": 1,
+    "previous_report_hash": null,
+    "producer_hashes": [
+      {
+        "manifest_hash": "7354bfec5785f10c3edd06c74e1166eb5bf049b5d7c4aa092065c253d8d56f68",
+        "producer_id": "sendoeth"
+      },
+      {
+        "manifest_hash": "022043cfa01d9ed90d036d6d9c2beed3602efd216feef7cc3017b947e33a4f8b",
+        "producer_id": "alpha_signals"
+      }
+    ],
+    "report_hash": "3a14776f49e6883048280acbe083a5a011d8a639d10eae6e61f0a936d17a53c0"
+  },
+  "limitations": [
+    {
+      "bias_direction": "FAVORS_HIGH_VOLUME",
+      "bias_magnitude": "MODERATE",
+      "description": "Comparison relies on self-reported proof surfaces without independent verification",
+      "id": "L01"
+    },
+    {
+      "bias_direction": "FAVORS_COVERAGE",
+      "bias_magnitude": "LOW",
+      "description": "Symbol coverage weighting may penalize specialized producers unfairly",
+      "id": "L02"
+    },
+    {
+      "bias_direction": "FAVORS_HIGH_VOLUME",
+      "bias_magnitude": "LOW",
+      "description": "Calibration scores depend on confidence bin population which varies by volume",
+      "id": "L03"
+    },
+    {
+      "bias_direction": "INDETERMINATE",
+      "bias_magnitude": "MODERATE",
+      "description": "Trust dimension inherits upstream health monitor limitations and refresh rates",
+      "id": "L04"
+    }
+  ],
+  "meta": {
+    "comparison_mode": "FULL",
+    "content_hash": "3a14776f49e6883048280acbe083a5a011d8a639d10eae6e61f0a936d17a53c0",
+    "dimensions_evaluated": [
+      "resolution",
+      "calibration",
+      "forensics",
+      "trust"
+    ],
+    "discovery_registry_used": true,
+    "generated_at": "2026-04-28T14:43:34Z",
+    "generator_version": "1.0.0",
+    "report_id": "CPC-AABBCCDDEEFF",
+    "total_producers": 2
+  },
+  "producers": [
+    {
+      "composite_score": 0.6525,
+      "coverage": {
+        "coverage_pct": 100.0,
+        "coverage_penalty": 0.0,
+        "dimensions_available": 4,
+        "has_calibration": true,
+        "has_forensics": true,
+        "has_resolution": true,
+        "has_trust": true
+      },
+      "dimensions": {
+        "calibration": {
+          "available": true,
+          "brier": 0.24898,
+          "ece": 0.008156,
+          "score": 0.85
+        },
+        "forensics": {
+          "available": true,
+          "fate_change_rate": 0.51,
+          "score": 0.49
+        },
+        "resolution": {
+          "accuracy": 0.5146,
+          "available": true,
+          "karma": 0.003552,
+          "score": 0.65,
+          "symbol_coverage": [
+            "BTC",
+            "ETH",
+            "SOL",
+            "LINK"
+          ],
+          "total_signals": 2492
+        },
+        "trust": {
+          "available": true,
+          "grade": "C",
+          "score": 0.62,
+          "verdict": "ADOPT_WITH_CAVEATS"
+        }
+      },
+      "display_name": "sendoeth (regime signals)",
+      "producer_id": "sendoeth",
+      "rank": 2,
+      "source": {
+        "ingested_at": "2026-04-28T14:43:34Z",
+        "manifest_path": "sendoeth/producer_manifest.json",
+        "proof_surface_hash": "4d4141e",
+        "proof_surface_url": "https://github.com/sendoeth/post-fiat-signals/blob/main/proof_surface.json",
+        "registry_url": "https://github.com/sendoeth/pf-discovery-protocol"
+      },
+      "strengths": [
+        {
+          "dimension": "calibration",
+          "interpretation": "Near-perfect calibration with ECE < 0.01",
+          "metric": "ece",
+          "relative_rank": "BEST",
+          "value": 0.008156
+        },
+        {
+          "dimension": "resolution",
+          "interpretation": "Highest signal volume across all producers",
+          "metric": "total_signals",
+          "relative_rank": "BEST",
+          "value": 2492
+        }
+      ],
+      "weaknesses": [
+        {
+          "dimension": "forensics",
+          "interpretation": "High fate change rate indicates signal instability",
+          "metric": "fate_change_rate",
+          "relative_rank": "WORST",
+          "value": 0.51
+        }
+      ]
+    },
+    {
+      "composite_score": 0.715,
+      "coverage": {
+        "coverage_pct": 100.0,
+        "coverage_penalty": 0.0,
+        "dimensions_available": 4,
+        "has_calibration": true,
+        "has_forensics": true,
+        "has_resolution": true,
+        "has_trust": true
+      },
+      "dimensions": {
+        "calibration": {
+          "available": true,
+          "brier": 0.2418,
+          "ece": 0.0312,
+          "score": 0.7
+        },
+        "forensics": {
+          "available": true,
+          "fate_change_rate": 0.275,
+          "score": 0.73
+        },
+        "resolution": {
+          "accuracy": 0.5423,
+          "available": true,
+          "karma": 0.00892,
+          "score": 0.72,
+          "symbol_coverage": [
+            "BTC",
+            "ETH"
+          ],
+          "total_signals": 840
+        },
+        "trust": {
+          "available": true,
+          "grade": "B",
+          "score": 0.71,
+          "verdict": "ADOPT_WITH_CAVEATS"
+        }
+      },
+      "display_name": "alpha_signals (BTC/ETH focused)",
+      "producer_id": "alpha_signals",
+      "rank": 1,
+      "source": {
+        "ingested_at": "2026-04-28T14:43:34Z",
+        "manifest_path": "alpha_signals/producer_manifest.json",
+        "proof_surface_hash": "synthetic_fixture",
+        "proof_surface_url": null,
+        "registry_url": null
+      },
+      "strengths": [
+        {
+          "dimension": "forensics",
+          "interpretation": "Lower fate change rate shows more stable signals",
+          "metric": "fate_change_rate",
+          "relative_rank": "BEST",
+          "value": 0.275
+        },
+        {
+          "dimension": "resolution",
+          "interpretation": "Higher overall accuracy than peers",
+          "metric": "accuracy",
+          "relative_rank": "BEST",
+          "value": 0.5423
+        }
+      ],
+      "weaknesses": [
+        {
+          "dimension": "resolution",
+          "interpretation": "Only covers BTC and ETH, missing SOL and LINK",
+          "metric": "symbol_coverage",
+          "relative_rank": "WORST",
+          "value": 2
+        }
+      ]
+    }
+  ],
+  "ranking": {
+    "method": "weighted_composite",
+    "rank_stability": {
+      "detail": "Rankings stable across all 100 perturbations",
+      "method": "weight_perturbation",
+      "perturbations": 100,
+      "stable": true,
+      "swap_count": 0
+    },
+    "rankings": [
+      {
+        "composite_score": 0.715,
+        "coverage_penalty_applied": 0.0,
+        "dimension_scores": {
+          "calibration": 0.7,
+          "forensics": 0.73,
+          "resolution": 0.72,
+          "trust": 0.71
+        },
+        "producer_id": "alpha_signals",
+        "rank": 1,
+        "tie_broken_by": null
+      },
+      {
+        "composite_score": 0.6525,
+        "coverage_penalty_applied": 0.0,
+        "dimension_scores": {
+          "calibration": 0.85,
+          "forensics": 0.49,
+          "resolution": 0.65,
+          "trust": 0.62
+        },
+        "producer_id": "sendoeth",
+        "rank": 2,
+        "tie_broken_by": null
+      }
+    ],
+    "tie_break_rules": [
+      {
+        "description": "Producer with higher resolution score wins ties",
+        "priority": 1,
+        "rule": "higher_resolution_score"
+      },
+      {
+        "description": "Producer with more signals wins remaining ties",
+        "priority": 2,
+        "rule": "higher_signal_volume"
+      }
+    ],
+    "weights": {
+      "calibration": 0.25,
+      "forensics": 0.2,
+      "resolution": 0.35,
+      "trust": 0.2
+    }
+  },
+  "schema_version": "1.0.0"
+}

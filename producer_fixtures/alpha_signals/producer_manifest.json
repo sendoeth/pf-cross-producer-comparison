@@ -1,0 +1,76 @@
+{
+  "producer_id": "alpha_signals",
+  "display_name": "alpha_signals (BTC/ETH focused)",
+  "registry_url": null,
+  "proof_surface_url": null,
+  "proof_surface_hash": "synthetic_fixture",
+  "resolution": {
+    "total_signals": 840,
+    "resolved_signals": 756,
+    "unresolved_signals": 84,
+    "resolution_rate": 0.90,
+    "accuracy": {
+      "overall": 0.5423,
+      "lower_ci": 0.5068,
+      "upper_ci": 0.5776,
+      "n": 756
+    },
+    "per_symbol": {
+      "BTC": {"accuracy": 0.5556, "n": 378, "brier": 0.2391},
+      "ETH": {"accuracy": 0.5291, "n": 378, "brier": 0.2445}
+    },
+    "karma": {
+      "net": 0.00892,
+      "direction": "POSITIVE"
+    },
+    "base_rate": 0.5317,
+    "symbol_coverage": ["BTC", "ETH"]
+  },
+  "calibration": {
+    "ece": 0.0312,
+    "mce": 0.142,
+    "brier_score": 0.2418,
+    "reliability": 0.00098,
+    "resolution": 0.00402,
+    "verdict": "CALIBRATED",
+    "trustworthy": true,
+    "confidence_quality": "GOOD",
+    "populated_bins": 6,
+    "total_bins": 10,
+    "recalibration_method": "platt_scaling"
+  },
+  "forensics": {
+    "total_signals_traced": 80,
+    "fate_changes": 22,
+    "fate_change_rate": 0.275,
+    "overall_pass_rate": 0.725,
+    "chi_squared_p_value": 0.034,
+    "failure_modes": 3,
+    "most_impactful_gate": "duration_filter",
+    "symbol_fate_rates": {
+      "BTC": 0.24,
+      "ETH": 0.31
+    }
+  },
+  "trust": {
+    "verdict": "ADOPT_WITH_CAVEATS",
+    "composite_trust_score": 0.7102,
+    "grade": "B",
+    "dimensions": {
+      "operational_health": {"score": 0.815, "grade": "B", "weight": 0.25},
+      "proof_integrity": {"score": 0.542, "grade": "C", "weight": 0.25},
+      "schema_compliance": {"score": 0.95, "grade": "A", "weight": 0.15},
+      "consumption_track_record": {"score": 0.62, "grade": "C", "weight": 0.20},
+      "artifact_currency": {"score": 0.73, "grade": "B", "weight": 0.15}
+    },
+    "risk_factors": 4,
+    "risk_severities": {"HIGH": 1, "MEDIUM": 2, "LOW": 1}
+  },
+  "metadata": {
+    "first_signal": "2026-04-01T00:00:00Z",
+    "last_signal": "2026-04-27T00:00:00Z",
+    "days_active": 26,
+    "signal_cadence_hours": 0.75,
+    "protocol_version": "1.0.0"
+  }
+}
